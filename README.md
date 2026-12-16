@@ -1,7 +1,7 @@
 <!-- Made by profile/render.mjs. Edit profile/config.json, not this file. -->
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/header-dark.svg?v=5442370"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/header-light.svg?v=2713df0"><img src="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/header-light.svg?v=2713df0" alt="Ahmed Hamouda: Robotics &amp; Edge AI Engineer" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/header-dark.svg?v=c962156"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/header-light.svg?v=ed61ac1"><img src="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/header-light.svg?v=ed61ac1" alt="Ahmed Hamouda: Robotics &amp; AI Engineering Student" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/about-dark.svg?v=6ef2323"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/about-light.svg?v=ec6dcb5"><img src="https://raw.githubusercontent.com/Ahmed-Hammoda/Ahmed-Hammoda/main/profile/cards/about-light.svg?v=ec6dcb5" alt="About me as a git log" width="100%"></picture>
 
