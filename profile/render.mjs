@@ -461,7 +461,7 @@ for (const [i, l] of config.links.entries()) await make(`link-${i + 1}`, (c) => 
 await make('footer', (c) => footer(c), 'git push origin main');
 
 // ---------- README ----------
-const src = (name, m) => `profile/cards/${name}-${m}.svg?v=${versions[`${name}-${m}`]}`;
+const src = (name, m) => `https://github.com/${config.username}/${config.username}/raw/main/profile/cards/${name}-${m}.svg?v=${versions[`${name}-${m}`]}`;
 const pic = (name, alt, width) =>
   `<picture><source media="(prefers-color-scheme: dark)" srcset="${src(name, 'dark')}"><source media="(prefers-color-scheme: light)" srcset="${src(name, 'light')}"><img src="${src(name, 'light')}" alt="${esc(alt)}" width="${width}"></picture>`;
 const link = (url, inner) => `<a href="${esc(url)}">${inner}</a>`;
