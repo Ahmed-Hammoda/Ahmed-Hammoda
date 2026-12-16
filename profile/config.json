@@ -1,0 +1,196 @@
+{
+  "username": "Ahmed-Hammoda",
+  "name": "AHMED",
+  "fullName": "Ahmed Hamouda",
+  "role": "Robotics & Edge AI Engineer",
+  "location": "Tunis, Tunisia",
+  "photoCrop": {
+    "left": 80,
+    "top": 30,
+    "size": 290
+  },
+  "about": [
+    {
+      "message": "Building a diffusion policy for robot manipulation (LIBERO)",
+      "date": "today"
+    },
+    {
+      "message": "Learning energy-optimal control for a UR5e arm in ROS 2",
+      "date": "this month"
+    },
+    {
+      "message": "Shipped RoboDog quadruped: 2nd place senior project",
+      "date": "May 2026"
+    },
+    {
+      "message": "Plant-health vision on Raspberry Pi at I-ACT lab",
+      "date": "Dec 2025"
+    },
+    {
+      "message": "Initial commit: joined GitHub",
+      "date": "Aug 2023"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "C++",
+      "icon": "cplusplus"
+    },
+    {
+      "name": "C",
+      "icon": "c"
+    },
+    {
+      "name": "MATLAB",
+      "icon": "matlab"
+    },
+    {
+      "name": "ROS 2",
+      "icon": "ros"
+    },
+    {
+      "name": "PyTorch",
+      "icon": "pytorch"
+    },
+    {
+      "name": "OpenCV",
+      "icon": "opencv"
+    },
+    {
+      "name": "TensorFlow",
+      "icon": "tensorflow"
+    },
+    {
+      "name": "Raspberry Pi",
+      "icon": "raspberrypi"
+    },
+    {
+      "name": "Arduino",
+      "icon": "arduino"
+    },
+    {
+      "name": "ESP32",
+      "icon": "espressif"
+    },
+    {
+      "name": "Altium",
+      "icon": "pcb"
+    },
+    {
+      "name": "KiCad",
+      "icon": "kicad"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "kubernetes"
+    },
+    {
+      "name": "Linux",
+      "icon": "linux"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Robotic-Dog",
+      "link": "https://github.com/Ahmed-Hammoda/Robotic-Dog",
+      "description": "Autonomous quadruped with adaptive navigation, path replanning and live telemetry.",
+      "language": "Python",
+      "tags": [
+        "robotics",
+        "navigation",
+        "quadruped"
+      ]
+    },
+    {
+      "name": "ita-diffusion-policy",
+      "link": "https://github.com/Ahmed-Hammoda/ita-diffusion-policy",
+      "description": "Language-conditioned Transformer diffusion policy for robot manipulation, tested in LIBERO.",
+      "language": "Jupyter Notebook",
+      "tags": [
+        "robot learning",
+        "diffusion",
+        "transformers"
+      ]
+    },
+    {
+      "name": "ur5e-energy-optimal-control",
+      "link": "https://github.com/Ahmed-Hammoda/ur5e-energy-optimal-control",
+      "description": "Energy-optimal control of a UR5e industrial arm, simulated in ROS 2.",
+      "language": "Python",
+      "tags": [
+        "control",
+        "ROS 2",
+        "manipulator"
+      ]
+    },
+    {
+      "name": "nabta",
+      "link": "https://github.com/Ahmed-Hammoda/nabta",
+      "description": "AI irrigation assistant: IoT soil sensors, a mobile app and an AI model.",
+      "language": "Python",
+      "tags": [
+        "IoT",
+        "AI",
+        "agriculture"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/ahmadhamouda_/"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Ahmed-Hammoda"
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/ahmadhamouda-/"
+    },
+    {
+      "name": "Email",
+      "icon": "gmail",
+      "url": "mailto:hamoudaahmad655@gmail.com"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
+    }
+  }
+}

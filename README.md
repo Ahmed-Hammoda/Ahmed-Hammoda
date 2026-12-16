@@ -1,86 +1,24 @@
+<!-- Made by profile/render.mjs. Edit profile/config.json, not this file. -->
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=2F81F7&center=true&vCenter=true&width=600&lines=Hi%2C+I'm+Ahmed+Hamouda;Robotics+%26+Edge+AI+Engineer;Computer+Systems+Engineering+%40+MEDTECH;Future+Robotics+Researcher" alt="Typing SVG" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img src="profile/cards/header-light.svg" alt="Ahmed Hamouda: Robotics &amp; Edge AI Engineer" width="100%"></picture>
 
-<p>
-  <a href="mailto:hamoudaahmad655@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-  <a href="https://github.com/Ahmed-Hammoda"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-  <img src="https://komarev.com/ghpvc/?username=Ahmed-Hammoda&style=for-the-badge&color=2F81F7&label=Profile+views" />
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img src="profile/cards/about-light.svg" alt="About me as a git log" width="100%"></picture>
 
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img src="profile/cards/stack-light.svg" alt="Tech stack" width="100%"></picture>
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" alt="Languages" width="49%"></picture>
 
-### About me
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" alt="Contribution streak" width="100%"></picture>
 
-- Final-year **Computer Systems Engineering** student at **MEDTECH** (Tunis) — GPA 3.75, Top 3 Excellence Scholarship
-- Working on **robot learning**, **optimal control**, and **edge AI**
-- **2nd place** senior project — *RoboDog* quadruped robot with Enova Robotics
-- Student researcher at MEDTECH's **I-ACT Research Group** (computer vision for plant health on Raspberry Pi)
-- I teach **PCB design (Altium)** workshops and mentor junior students
-- Goal: a **PhD in robotics** and a career in research
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg"><img src="profile/cards/projects-light.svg" alt="Projects" width="100%"></picture>
 
----
+<a href="https://github.com/Ahmed-Hammoda/Robotic-Dog"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img src="profile/cards/project-1-light.svg" alt="Robotic-Dog" width="49%"></picture></a> <a href="https://github.com/Ahmed-Hammoda/ita-diffusion-policy"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img src="profile/cards/project-2-light.svg" alt="ita-diffusion-policy" width="49%"></picture></a>
 
-### Tech stack
+<a href="https://github.com/Ahmed-Hammoda/ur5e-energy-optimal-control"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img src="profile/cards/project-3-light.svg" alt="ur5e-energy-optimal-control" width="49%"></picture></a> <a href="https://github.com/Ahmed-Hammoda/nabta"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img src="profile/cards/project-4-light.svg" alt="nabta" width="49%"></picture></a>
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" />
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black" />
-  <img src="https://img.shields.io/badge/MATLAB-0076A8?style=flat-square&logo=mathworks&logoColor=white" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/ROS_2-22314E?style=flat-square&logo=ros&logoColor=white" />
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" />
-  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white" />
-  <img src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white" />
-  <img src="https://img.shields.io/badge/Altium-A5915F?style=flat-square&logo=altiumdesigner&logoColor=white" />
-  <img src="https://img.shields.io/badge/KiCad-314CB0?style=flat-square&logo=kicad&logoColor=white" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white" />
-</p>
+<a href="https://www.instagram.com/ahmadhamouda_/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img src="profile/cards/link-1-light.svg" alt="Instagram" width="23%"></picture></a> <a href="https://github.com/Ahmed-Hammoda"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img src="profile/cards/link-2-light.svg" alt="GitHub" width="23%"></picture></a> <a href="https://www.linkedin.com/in/ahmadhamouda-/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img src="profile/cards/link-3-light.svg" alt="LinkedIn" width="23%"></picture></a> <a href="mailto:hamoudaahmad655@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img src="profile/cards/link-4-light.svg" alt="Email" width="23%"></picture></a>
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img src="profile/cards/footer-light.svg" alt="git push origin main" width="100%"></picture>
 
-### Featured projects
-
-| Project | What it is |
-|---|---|
-| [**Robotic-Dog**](https://github.com/Ahmed-Hammoda/Robotic-Dog) | Quadruped robot (RoboDog) with Enova Robotics — 2nd place senior project |
-| [**ur5e-energy-optimal-control**](https://github.com/Ahmed-Hammoda/ur5e-energy-optimal-control) | Energy-optimal control of a UR5e industrial arm, simulated in ROS 2 |
-| [**ita-diffusion-policy**](https://github.com/Ahmed-Hammoda/ita-diffusion-policy) | Diffusion-policy robot learning on the LIBERO benchmark |
-| [**nabta**](https://github.com/Ahmed-Hammoda/nabta) | AI irrigation assistant — IoT sensors + app + AI |
-| [**cross-network-intrusion-analysis**](https://github.com/Ahmed-Hammoda/cross-network-intrusion-analysis) | Intrusion detection across IoT network datasets (CRISP-DM) |
-
----
-
-### Contributions
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=Ahmed-Hammoda&theme=tokyonight&hide_border=true" />
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
-    <img alt="3D contribution graph" src="./profile-3d-contrib/profile-green-animate.svg" />
-  </picture>
-</div>
-
----
-
-<div align="center">
-  <i>"Building robots that learn." </i>
 </div>
