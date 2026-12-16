@@ -439,8 +439,13 @@ await rm(cardsDir, { recursive: true, force: true });
 await mkdir(cardsDir, { recursive: true });
 const face = await facePixels();
 const cards = [];
+const versions = {}; // short content hash per file, so GitHub's image cache loads new versions
 async function make(name, build, alt) {
-  for (const m of ['light', 'dark']) await writeFile(new URL(`${name}-${m}.svg`, cardsDir), await build(config.colors[m], m));
+  for (const m of ['light', 'dark']) {
+    const out = await build(config.colors[m], m);
+    versions[`${name}-${m}`] = shortHash(out);
+    await writeFile(new URL(`${name}-${m}.svg`, cardsDir), out);
+  }
   cards.push({ name, alt });
 }
 
@@ -456,8 +461,9 @@ for (const [i, l] of config.links.entries()) await make(`link-${i + 1}`, (c) => 
 await make('footer', (c) => footer(c), 'git push origin main');
 
 // ---------- README ----------
+const src = (name, m) => `profile/cards/${name}-${m}.svg?v=${versions[`${name}-${m}`]}`;
 const pic = (name, alt, width) =>
-  `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg"><img src="profile/cards/${name}-light.svg" alt="${esc(alt)}" width="${width}"></picture>`;
+  `<picture><source media="(prefers-color-scheme: dark)" srcset="${src(name, 'dark')}"><source media="(prefers-color-scheme: light)" srcset="${src(name, 'light')}"><img src="${src(name, 'light')}" alt="${esc(alt)}" width="${width}"></picture>`;
 const link = (url, inner) => `<a href="${esc(url)}">${inner}</a>`;
 const alt = (n) => cards.find((c) => c.name === n).alt;
 
