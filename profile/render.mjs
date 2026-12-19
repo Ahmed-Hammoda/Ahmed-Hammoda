@@ -463,7 +463,10 @@ for (const [i, l] of config.links.entries()) await make(`link-${i + 1}`, (c) => 
 await make('footer', (c) => footer(c), 'git push origin main');
 
 // ---------- README ----------
-const src = (name, m) => `https://raw.githubusercontent.com/${config.username}/${config.username}/main/profile/cards/${name}-${m}.svg?v=${versions[`${name}-${m}`]}`;
+// CARDS_REF is the commit that holds these cards (set by the workflow). A commit link never changes,
+// so GitHub can't show an old cached picture. Without it, fall back to main + a content version.
+const ref = process.env.CARDS_REF || 'main';
+const src = (name, m) => `https://raw.githubusercontent.com/${config.username}/${config.username}/${ref}/profile/cards/${name}-${m}.svg?v=${versions[`${name}-${m}`]}`;
 const pic = (name, alt, width) =>
   `<picture><source media="(prefers-color-scheme: dark)" srcset="${src(name, 'dark')}"><source media="(prefers-color-scheme: light)" srcset="${src(name, 'light')}"><img src="${src(name, 'light')}" alt="${esc(alt)}" width="${width}"></picture>`;
 const link = (url, inner) => `<a href="${esc(url)}">${inner}</a>`;
