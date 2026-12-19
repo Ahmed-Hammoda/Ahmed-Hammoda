@@ -110,8 +110,8 @@
       ]
     },
     {
-      "name": "ita-diffusion-policy",
-      "link": "https://github.com/Ahmed-Hammoda/ita-diffusion-policy",
+      "name": "instruction-to-action",
+      "link": "https://github.com/Ahmed-Hammoda/instruction-to-action",
       "description": "Language-conditioned Transformer diffusion policy for robot manipulation, tested in LIBERO.",
       "language": "Jupyter Notebook",
       "tags": [

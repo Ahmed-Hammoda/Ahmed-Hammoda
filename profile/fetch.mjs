@@ -68,6 +68,24 @@ for (const repo of repos) {
   }
 }
 
+// Current name and link of each project repo. GitHub redirects an old repo name
+// to the new one, so a renamed repo is found and its new name is used on the card.
+const projects = {};
+for (const p of config.projects) {
+  const path = new URL(p.link).pathname.replace(/^\/|\/$/g, '');
+  try {
+    const res = await fetch(`https://api.github.com/repos/${path}`, {
+      headers: { Authorization: `bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'profile-cards' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const repo = await res.json();
+    projects[p.link] = { name: repo.name, link: repo.html_url };
+    if (repo.name !== p.name) console.log(`Repo renamed: ${p.name} -> ${repo.name}`);
+  } catch (err) {
+    console.log(`Could not look up ${path}: ${err.message}. Keeping the name from config.json.`);
+  }
+}
+
 const cc = first.contributionsCollection;
 const data = {
   fetchedAt: new Date().toISOString(),
@@ -79,6 +97,7 @@ const data = {
     repos: first.repositories.totalCount,
     followers: first.followers.totalCount,
   },
+  projects,
   languages: Object.values(languages).sort((a, b) => b.size - a.size),
   calendar: {
     total: cc.contributionCalendar.totalContributions,

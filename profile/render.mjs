@@ -17,6 +17,8 @@ const dataFile = new URL('data/github.json', here);
 const real = existsSync(dataFile) ? JSON.parse(await readFile(dataFile, 'utf8')) : null;
 const data = real ?? sampleData();
 const isSample = !real;
+// Use each project's current repo name and link (picked up by fetch.mjs if a repo is renamed).
+config.projects = config.projects.map((p) => ({ ...p, ...(real?.projects?.[p.link] ?? {}) }));
 
 function sampleData() {
   // Clearly labelled "Sample data" on every card that uses it.
