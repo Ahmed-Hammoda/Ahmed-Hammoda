@@ -9,6 +9,11 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#
 @keyframes flip{0%{opacity:0;transform:scaleX(0)}3.5%{opacity:1;transform:scaleX(1)}72%{opacity:1;transform:scaleX(1)}74.5%{opacity:0;transform:scaleX(0)}100%{opacity:0;transform:scaleX(0)}}
 @keyframes draw{0%{stroke-dashoffset:var(--len)}20%{stroke-dashoffset:0}72%{stroke-dashoffset:0;opacity:1}74.5%{opacity:0}100%{stroke-dashoffset:var(--len);opacity:0}}
 @keyframes sweep{0%{transform:translateX(-300px)}22%{transform:translateX(-300px)}36%{transform:translateX(1100px)}100%{transform:translateX(1100px)}}
+@keyframes show{from{opacity:0}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.1)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:turn 60s linear infinite}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
 .a{transform-box:fill-box;transform-origin:center}
 .b{transform-box:fill-box;transform-origin:center bottom}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.sw{display:none}}</style>
