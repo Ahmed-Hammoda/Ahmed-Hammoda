@@ -2,7 +2,7 @@
   "username": "Ahmed-Hammoda",
   "name": "AHMED",
   "fullName": "Ahmed Hamouda",
-  "role": "Robotics & AI Engineering Student",
+  "role": "Computer Systems Student, AI & Robotics",
   "location": "Tunis, Tunisia",
   "photoCrop": {
     "left": 80,
@@ -167,29 +167,29 @@
   ],
   "colors": {
     "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "muted": "#7A5E5A",
+      "card": "#F8F4FF",
+      "border": "#DCCFF0",
+      "text": "#1A1026",
+      "muted": "#6A5A80",
       "squares": [
-        "#F1E2DD",
-        "#F7C6BF",
-        "#F08A80",
-        "#E1141A",
-        "#9A0B10"
+        "#EAE1F7",
+        "#D3BDF0",
+        "#B08CE0",
+        "#7B3FC4",
+        "#4A1F85"
       ]
     },
     "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "muted": "#A98F8B",
+      "card": "#07050F",
+      "border": "#4A3668",
+      "text": "#F1E8FF",
+      "muted": "#9C8BB5",
       "squares": [
-        "#24100F",
-        "#5A0D12",
-        "#9A1218",
-        "#E1141A",
-        "#FF5A5E"
+        "#170F26",
+        "#3C2454",
+        "#6C4890",
+        "#B47CF0",
+        "#DDBEFF"
       ]
     }
   }
