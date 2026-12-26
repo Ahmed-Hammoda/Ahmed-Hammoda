@@ -1,5 +1,6 @@
 // Reads public GitHub data for the profile cards and saves it to profile/data/github.json.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { photoToPicture } from './photo.mjs';
 
 const here = new URL('.', import.meta.url);
 const config = JSON.parse(await readFile(new URL('config.json', here), 'utf8'));
@@ -13,6 +14,7 @@ if (!token) {
 const query = `
 query ($login: String!, $after: String) {
   user(login: $login) {
+    avatarUrl(size: 460)
     followers { totalCount }
     pullRequests { totalCount }
     issues { totalCount }
@@ -79,11 +81,22 @@ for (const p of config.projects) {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const repo = await res.json();
-    projects[p.link] = { name: repo.name, link: repo.html_url };
+    projects[p.link] = { name: repo.name, link: repo.html_url, language: repo.language || p.language };
     if (repo.name !== p.name) console.log(`Repo renamed: ${p.name} -> ${repo.name}`);
   } catch (err) {
     console.log(`Could not look up ${path}: ${err.message}. Keeping the name from config.json.`);
   }
+}
+
+// The picture on the header card follows the GitHub profile photo.
+let picture = null;
+try {
+  const res = await fetch(first.avatarUrl);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  picture = await photoToPicture(Buffer.from(await res.arrayBuffer()));
+  console.log(`Profile photo: ${picture.name || 'turned into squares'}.`);
+} catch (err) {
+  console.log(`Could not read the profile photo: ${err.message}. Using "${config.picture}" from config.json.`);
 }
 
 const cc = first.contributionsCollection;
@@ -97,6 +110,7 @@ const data = {
     repos: first.repositories.totalCount,
     followers: first.followers.totalCount,
   },
+  picture,
   projects,
   languages: Object.values(languages).sort((a, b) => b.size - a.size),
   calendar: {

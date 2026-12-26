@@ -4,11 +4,7 @@
   "fullName": "Ahmed Hamouda",
   "role": "Computer Systems Student, AI & Robotics",
   "location": "Tunis, Tunisia",
-  "photoCrop": {
-    "left": 80,
-    "top": 30,
-    "size": 290
-  },
+  "picture": "hood",
   "about": [
     {
       "message": "Building a diffusion policy for robot manipulation (LIBERO)",

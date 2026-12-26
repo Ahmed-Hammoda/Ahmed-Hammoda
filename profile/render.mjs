@@ -3,7 +3,6 @@ import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import sharp from 'sharp';
 import subsetFont from 'subset-font';
 import * as simpleIcons from 'simple-icons';
 
@@ -107,6 +106,11 @@ const KEYFRAMES = `
 @keyframes flip{0%{opacity:0;transform:scaleX(0)}3.5%{opacity:1;transform:scaleX(1)}72%{opacity:1;transform:scaleX(1)}74.5%{opacity:0;transform:scaleX(0)}100%{opacity:0;transform:scaleX(0)}}
 @keyframes draw{0%{stroke-dashoffset:var(--len)}20%{stroke-dashoffset:0}72%{stroke-dashoffset:0;opacity:1}74.5%{opacity:0}100%{stroke-dashoffset:var(--len);opacity:0}}
 @keyframes sweep{0%{transform:translateX(-300px)}22%{transform:translateX(-300px)}36%{transform:translateX(1100px)}100%{transform:translateX(1100px)}}
+@keyframes show{from{opacity:0}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.1)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:turn 60s linear infinite}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
 .a{transform-box:fill-box;transform-origin:center}
 .b{transform-box:fill-box;transform-origin:center bottom}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.sw{display:none}}`;
@@ -149,36 +153,39 @@ const FONT = {
   ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
 };
 
-// ---------- photo ----------
-async function facePixels() {
-  const { left, top, size } = config.photoCrop;
-  const N = 40;
-  const { data: px } = await sharp(new URL('avatar.jpg', here).pathname)
-    .extract({ left, top, width: size, height: size }).resize(N, N).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const at = (x, y) => { const i = (y * N + x) * 3; return [px[i], px[i + 1], px[i + 2]]; };
-  // Background = pixels with the same hue as the top-left corner (works for a plain or a coloured backdrop).
-  const ref = at(0, 0);
-  const hue = (c) => { const [r, g, b] = c.map((v) => v + 8); return [r / (r + g + b), g / (r + g + b)]; };
-  const [hr, hg] = hue(ref);
-  const near = (c) => { const [r, g] = hue(c); return (Math.hypot(r - hr, g - hg) < 0.12 || (r >= hr - 0.06 && g <= hg + 0.05)) && Math.max(...c) > 25; };
-  // Flood fill from the edges so only the real background becomes empty.
-  const bg = new Uint8Array(N * N);
-  const stack = [];
-  for (let i = 0; i < N; i++) stack.push([i, 0], [0, i], [N - 1, i]);
-  while (stack.length) {
-    const [x, y] = stack.pop();
-    if (x < 0 || y < 0 || x >= N || y >= N || bg[y * N + x] || !near(at(x, y))) continue;
-    bg[y * N + x] = 1;
-    stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+// ---------- picture ----------
+// One character per square: 0 (dark) to 7 (bright), e = eye, . = empty.
+// It follows the GitHub profile photo (see photo.mjs). "picture" in config.json is only used if the photo can't be read.
+const picture = data.picture?.rows ?? JSON.parse(await readFile(new URL(`pictures/${data.picture?.name || config.picture}.json`, here), 'utf8')).rows;
+
+// The picture appears once and then stays; the cards around it start again every T seconds.
+const once = (delay) => `animation:show .5s ${r1(delay)}s both`;
+
+function drawPicture(c, mode, cx, cy, r) {
+  const N = picture.length, pitch = (r * 1.8) / N, sz = r1(pitch * 0.8), ox = cx - (N * pitch) / 2, oy = cy - (N * pitch) / 2;
+  const stops = c.squares.slice(1);
+  const shades = Array.from({ length: 8 }, (_, i) => {
+    const k = Math.min(stops.length - 2, Math.floor((i / 7) * (stops.length - 1)));
+    return mix(stops[k], stops[k + 1], (i / 7) * (stops.length - 1) - k);
+  });
+  if (mode === 'light') shades.reverse(); // so the body stays light and the face dark
+  const cell = (x, y) => `M${r1(ox + x * pitch)} ${r1(oy + y * pitch)}h${sz}v${sz}h-${sz}z`;
+  // Squares appear from the top left to the bottom right, a few diagonals at a time.
+  const bands = {};
+  let eyes = '';
+  picture.forEach((row, y) => [...row].forEach((v, x) => {
+    if (v === '.') return;
+    if (v === 'e') { eyes += cell(x, y); v = 0; }
+    const band = (bands[Math.floor((x + y) / 4)] ??= {});
+    band[v] = (band[v] || '') + cell(x, y);
+  }));
+  let out = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${mode === 'light' ? c.card : c.squares[0]}" fill-opacity=".7" stroke="${c.squares[mode === 'light' ? 3 : 4]}" stroke-width="2"/>`;
+  out += `<circle class="ring" cx="${cx}" cy="${cy}" r="${r - 9}" fill="none" stroke="${c.squares[2]}" stroke-width="1.5" stroke-dasharray="62 24 20 48 90 30 14 36"/>`;
+  for (const [k, band] of Object.entries(bands)) {
+    out += `<g style="${once(k * 0.05)}">` + Object.entries(band).map(([v, d]) => `<path fill="${shades[v]}" d="${d}"/>`).join('') + '</g>';
   }
-  const lum = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const [r, g, b] = at(x, y);
-    lum.push(bg[y * N + x] ? null : (0.299 * r + 0.587 * g + 0.114 * b) / 255);
-  }
-  const vals = lum.filter((v) => v !== null).sort((a, b) => a - b);
-  const lo = vals[Math.floor(vals.length * 0.03)], hi = vals[Math.floor(vals.length * 0.97)];
-  return lum.map((v) => (v === null ? null : Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1)))));
+  out += `<g style="${once(1.9)}"><path class="eyes" fill="${mode === 'light' ? c.card : c.text}" d="${eyes}"/></g>`;
+  return out;
 }
 
 function mix(a, b, t) {
@@ -186,36 +193,10 @@ function mix(a, b, t) {
   const [x, y] = [p(a), p(b)];
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
-function sevenShades(sq) {
-  // 7 shades from the first filled square to the last, through the palette.
-  const stops = sq.slice(1);
-  return Array.from({ length: 7 }, (_, i) => {
-    const t = (i / 6) * (stops.length - 1);
-    const k = Math.min(stops.length - 2, Math.floor(t));
-    return mix(stops[k], stops[k + 1], t - k);
-  });
-}
-
 // ---------- cards ----------
-async function header(c, mode, face) {
+async function header(c, mode) {
   const W = 1280, H = 420;
-  const shades = sevenShades(c.squares);
-  let out = '';
-  // Photo: 40x40 squares.
-  const N = 40, pitch = 8.5, sz = 7.3, ox = 40, oy = 40;
-  out += `<g>`;
-  face.forEach((v, i) => {
-    const x = i % N, y = Math.floor(i / N);
-    let fill;
-    if (v === null) fill = c.squares[0];
-    else {
-      const level = mode === 'light' ? 1 - v : v; // flip so it always reads as a face
-      fill = shades[Math.min(6, Math.round(level * 6))];
-    }
-    const d = (x + y) * 0.03;
-    out += `<rect class="a" x="${r1(ox + x * pitch)}" y="${r1(oy + y * pitch)}" width="${sz}" height="${sz}" rx="1.6" fill="${fill}" style="${anim('pop', d)}"/>`;
-  });
-  out += `</g>`;
+  let out = drawPicture(c, mode, 210, 210, 172);
 
   // Name: 5x7 pixel font on a contribution-graph grid.
   const name = config.name.toUpperCase().slice(0, 8);
@@ -439,7 +420,6 @@ async function footer(c) {
 const cardsDir = new URL('cards/', here);
 await rm(cardsDir, { recursive: true, force: true });
 await mkdir(cardsDir, { recursive: true });
-const face = await facePixels();
 const cards = [];
 const versions = {}; // short content hash per file, so GitHub's image cache loads new versions
 async function make(name, build, alt) {
@@ -451,7 +431,7 @@ async function make(name, build, alt) {
   cards.push({ name, alt });
 }
 
-await make('header', (c, m) => header(c, m, face), `${config.fullName}: ${config.role}`);
+await make('header', (c, m) => header(c, m), `${config.fullName}: ${config.role}`);
 await make('about', (c) => about(c), 'About me as a git log');
 await make('stack', (c) => stack(c), 'Tech stack');
 await make('stats', (c) => stats(c), 'GitHub stats');
