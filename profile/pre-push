@@ -1,0 +1,21 @@
+#!/bin/sh
+# Copy this file to .git/hooks/pre-push of any of your repos. After every push there it asks the profile to draw its cards
+# again, with the sign-in that git already has. It works in the background and never stops or slows down a push.
+profile="${PROFILE_FOLDER:-$HOME/Desktop/ME/github-profile}"
+url="$2"
+read -r _ sha ref _ || exit 0                       # the first branch of this push: its new commit and its name on GitHub
+set -- $(git rev-parse --local-env-vars)            # so that git below does not take this repo for the profile
+unset "$@"
+export GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never
+(
+  n=0
+  until git ls-remote "$url" "$ref" | grep -q "^$sha"; do  # wait until the push has arrived, at most 5 minutes
+    n=$((n + 1)); [ "$n" -gt 60 ] && exit 0
+    sleep 5
+  done
+  cd "$profile" && git fetch -q origin main || exit 0
+  new=$(GIT_AUTHOR_NAME=refresh GIT_AUTHOR_EMAIL=refresh@localhost GIT_COMMITTER_NAME=refresh GIT_COMMITTER_EMAIL=refresh@localhost \
+    git commit-tree "FETCH_HEAD^{tree}" -p FETCH_HEAD -m "Refresh") || exit 0
+  git push -q --force origin "$new:refs/tags/refresh"
+) > /dev/null 2>&1 < /dev/null &
+exit 0

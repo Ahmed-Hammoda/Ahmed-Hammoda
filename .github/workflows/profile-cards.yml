@@ -2,10 +2,11 @@ name: Profile cards
 
 on:
   schedule:
-    - cron: "11,41 * * * *" # twice an hour; GitHub can start it late
+    - cron: "7,22,37,52 * * * *" # only a reserve: GitHub starts it late or leaves it out
   workflow_dispatch:
   push:
     branches: [main]
+    tags: [refresh] # moved by profile/pre-push after every push to one of my repos
     paths:
       - "profile/**"
       - "!profile/cards/**"
@@ -26,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 50
       - uses: actions/setup-node@v4
         with:
